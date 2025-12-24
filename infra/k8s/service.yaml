@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: brilliant-jepsen-f309761cf9-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: brilliant-jepsen-f309761cf9
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

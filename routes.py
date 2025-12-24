@@ -1,0 +1,243 @@
+from fastapi import APIRouter, Request, Depends, HTTPException, UploadFile,Query, Form
+from sqlalchemy.orm import Session
+from typing import List,Annotated
+import service, models, schemas
+from fastapi import Query
+from database import SessionLocal
+from middleware.application_middleware import default_dependency
+
+
+router = APIRouter()
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@router.get('/categories/')
+async def get_categories(db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_categories(db)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/budgets/id/')
+async def get_budgets_id(query: schemas.GetBudgetsIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_budgets_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/transactions/')
+async def get_transactions(db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_transactions(db)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/users/id/')
+async def get_users_id(query: schemas.GetUsersIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_users_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/users/')
+async def get_users(db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_users(db)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/transactions/id/')
+async def get_transactions_id(query: schemas.GetTransactionsIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_transactions_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/goals/')
+async def get_goals(db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_goals(db)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.delete('/budgets/id/')
+async def delete_budgets_id(query: schemas.DeleteBudgetsIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.delete_budgets_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.post('/users/')
+async def post_users(raw_data: schemas.PostUsers, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.post_users(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.put('/users/id/')
+async def put_users_id(raw_data: schemas.PutUsersId, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.put_users_id(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.put('/budgets/id/')
+async def put_budgets_id(raw_data: schemas.PutBudgetsId, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.put_budgets_id(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.put('/categories/id/')
+async def put_categories_id(raw_data: schemas.PutCategoriesId, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.put_categories_id(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.delete('/users/id/')
+async def delete_users_id(query: schemas.DeleteUsersIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.delete_users_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/budgets/')
+async def get_budgets(db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_budgets(db)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.post('/categories/')
+async def post_categories(raw_data: schemas.PostCategories, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.post_categories(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.delete('/categories/id/')
+async def delete_categories_id(query: schemas.DeleteCategoriesIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.delete_categories_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/goals/id/')
+async def get_goals_id(query: schemas.GetGoalsIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_goals_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.post('/transactions/')
+async def post_transactions(raw_data: schemas.PostTransactions, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.post_transactions(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.put('/transactions/id/')
+async def put_transactions_id(raw_data: schemas.PutTransactionsId, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.put_transactions_id(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.delete('/transactions/id/')
+async def delete_transactions_id(query: schemas.DeleteTransactionsIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.delete_transactions_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.get('/categories/id/')
+async def get_categories_id(query: schemas.GetCategoriesIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.get_categories_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.post('/goals/')
+async def post_goals(raw_data: schemas.PostGoals, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.post_goals(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.put('/goals/id/')
+async def put_goals_id(raw_data: schemas.PutGoalsId, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.put_goals_id(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.delete('/goals/id/')
+async def delete_goals_id(query: schemas.DeleteGoalsIdQueryParams = Depends(), db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.delete_goals_id(db, query.id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
+@router.post('/budgets/')
+async def post_budgets(raw_data: schemas.PostBudgets, db: Session = Depends(get_db), protected_deps_1: dict = Depends(default_dependency)):
+    try:
+        return await service.post_budgets(db, raw_data)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(500, str(e))
+
